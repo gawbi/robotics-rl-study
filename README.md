@@ -2,6 +2,12 @@
 
 휴머노이드 Whole-Body Control 강화학습을 목표로, **PPO를 직접 구현**하고 **Isaac Lab에서 Unitree G1 보행 정책을 학습해 보상 실험**까지 한 기록입니다.
 
+### 이 저장소에서 부딪힌 것
+
+Isaac Lab 설치가 "끝났다"고 떴는데, 의존성 하나가 조용히 실패해 있었습니다. 그걸 찾아 고친 뒤에야 학습을 시작할 수 있었습니다([트러블슈팅](troubleshooting/isaaclab_install_flatdict.md)).
+발 들기 보상 하나를 끄니 G1이 넘어지지는 않는데 발이 32% 더 미끄러졌습니다. 시드가 하나뿐이라 아직 결론으로 쓰지 않고 다시 돌려 볼 생각입니다.
+
+
 ![Isaac Lab에서 학습한 Unitree G1 평지 보행](day4-g1-reward-baseline/images/exp0_baseline.gif)
 
 ## 핵심 결과물
