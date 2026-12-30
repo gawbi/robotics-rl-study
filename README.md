@@ -23,7 +23,7 @@ G1 평지 보행은 Isaac Lab `Isaac-Velocity-Flat-G1-v0`에서 RSL-RL PPO로 �
 그 밖의 결과물입니다.
 
 - PPO 직접 구현: PyTorch로 짠 PPO가 CartPole-v1에서 500점(최대 점수)을 냈습니다. [day2-ppo/my_ppo.py](day2-ppo/my_ppo.py)
-- PPO 노트: 1~3강 기초(Actor-Critic, 경험 수집), 4~7강 이론(GAE, Ratio Clipping), 8, 9강 디버깅과 하이퍼파라미터 실험. [day1](day1-rl-basics/), [day2](day2-ppo/)
+- PPO 노트: 1\~3강 기초(Actor-Critic, 경험 수집), 4\~7강 이론(GAE, Ratio Clipping), 8, 9강 디버깅과 하이퍼파라미터 실험. [day1](day1-rl-basics/), [day2](day2-ppo/)
 - Isaac Lab Cartpole 분석: 학습 곡선, RSL-RL PPO와 직접 구현한 PPO의 코드 단위 비교. [day3](day3-isaaclab-cartpole/notes.md)
 - 트러블슈팅: Isaac Lab 설치가 "끝났다"고 떴는데 `No module named 'isaaclab'`이 났습니다. 의존성 하나가 조용히 실패해 있었고, 그것을 찾아 고친 뒤에야 학습을 시작할 수 있었습니다. [troubleshooting](troubleshooting/isaaclab_install_flatdict.md)
 
@@ -37,8 +37,8 @@ G1 평지 보행은 Isaac Lab `Isaac-Velocity-Flat-G1-v0`에서 RSL-RL PPO로 �
 
 Day 1부터 Day 6까지 마쳤습니다.
 
-- Day 1: PPO 1~3강. 강화학습 큰 그림, Actor와 Critic 네트워크, 경험 수집(RolloutBuffer)
-- Day 2: PPO 4~9강. Return, TD, GAE, Ratio Clipping, 직접 구현(`my_ppo.py`), CartPole-v1 디버깅과 하이퍼파라미터 실험
+- Day 1: PPO 1\~3강. 강화학습 큰 그림, Actor와 Critic 네트워크, 경험 수집(RolloutBuffer)
+- Day 2: PPO 4\~9강. Return, TD, GAE, Ratio Clipping, 직접 구현(`my_ppo.py`), CartPole-v1 디버깅과 하이퍼파라미터 실험
 - Day 3: Isaac Lab Cartpole 학습, RSL-RL PPO 설정과 코드 분석
 - Day 4: G1 평지 보행 기본 학습(실험 0), 보상 구조 정리
 - Day 5: 보상 실험 1, `feet_air_time` 끄기
@@ -74,7 +74,7 @@ robotics-rl-study/
 
 ## 배운 점
 
-- Day 1~2: PPO를 직접 구현하고 epoch마다 ratio와 clip_fraction을 찍어 보면서, clipping이 "정책이 한 번에 너무 많이 바뀌는 것"을 어떻게 막는지 확인했습니다. 한 번의 실행 결과로 하이퍼파라미터의 우열을 결론 내리지 않습니다.
+- Day 1\~2: PPO를 직접 구현하고 epoch마다 ratio와 clip_fraction을 찍어 보면서, clipping이 "정책이 한 번에 너무 많이 바뀌는 것"을 어떻게 막는지 확인했습니다. 한 번의 실행 결과로 하이퍼파라미터의 우열을 결론 내리지 않습니다.
 - Day 3: RSL-RL과 직접 구현한 PPO는 GAE와 clipped surrogate가 같은 식입니다. 차이는 advantage 정규화 시점, value loss clipping, KL 기반 학습률 조절입니다. GPU 병렬 환경 4096개로 약 980만 step을 19초에 학습했습니다.
 - Day 4: G1은 넘어지지 않기, 명령 따라가기, 부드럽게 움직이기 순서로 학습했습니다.
 - Day 5: 보상 항목 하나를 끄면 걸음의 질이 바뀝니다. 발 미끄러짐 벌점이 −0.0123에서 −0.0162로 커졌고, 실험 1에서 발이 더 미끄러졌습니다. 보상 함수가 다른 실험은 총 보상 대신 개별 지표로 비교해야 하고, 끈 항목은 로그도 0이 되므로 무엇으로 잴지 먼저 정해야 합니다.
